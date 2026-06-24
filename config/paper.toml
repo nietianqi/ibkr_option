@@ -1,0 +1,69 @@
+[execution]
+host = "127.0.0.1"
+port = 7497
+client_id = 711
+account = ""
+trading_mode = "paper"
+allow_order_submission = true
+allow_live_trading = false
+order_type = "LIMIT"
+use_combo_order = true
+initial_price = "MID"
+max_price_concession_pct = 0.15
+order_timeout_seconds = 60
+scan_window = "US_MARKET_CLOSE_MINUS_1H"
+journal_db_path = "data/journal.sqlite3"
+event_log_path = "data/events.jsonl"
+order_exchange = "SMART"
+auto_place_take_profit = true
+
+[strategy]
+name = "put_credit_spread_mvp"
+underlyings = ["XSP", "SPY"]
+# Enabled structures: PUT_CREDIT_SPREAD, CALL_CREDIT_SPREAD, IRON_CONDOR.
+# Default stays PCS-only; add others explicitly to opt in.
+structures = ["PUT_CREDIT_SPREAD"]
+min_dte = 21
+max_dte = 30
+short_delta_min = 0.10
+short_delta_max = 0.20
+take_profit_ratio = 0.50
+stop_loss_credit_multiple = 2.0
+min_spread_width = 2.0
+max_spread_width = 5.0
+max_open_units = 20
+entry_quantity = 1
+max_new_entries_per_iteration = 1
+contract_multiplier = 100
+no_0dte = true
+allow_naked_options = false
+allow_martingale = false
+
+[filters]
+iv_rank_min = 30
+min_credit_to_max_loss_ratio = 0.333
+require_above_ma20 = true
+require_above_ma50 = true
+no_trade_before_event_hours = 24
+vix_daily_jump_halt_pct = 20
+require_iv_rank_filter = true
+vix_jump_halt_enabled = true
+trend_ma_lookback_days = 70
+iv_rank_lookback_days = 252
+
+[risk]
+max_single_trade_risk_pct = 0.005
+max_daily_loss_pct = 0.015
+max_weekly_loss_pct = 0.04
+max_monthly_loss_pct = 0.08
+same_direction_risk_pct = 0.15
+max_consecutive_losses = 2
+min_net_liquidation = 0
+block_when_open_orders_exist = true
+enforce_consecutive_losses = true
+enforce_same_direction_risk = true
+risk_timezone = "America/New_York"
+
+[events]
+blackout_dates = []
+event_datetimes = []
